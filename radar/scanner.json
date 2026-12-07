@@ -1,0 +1,103 @@
+{
+  "updated": "2026-12-07T14:21:17Z",
+  "items": [
+    {
+      "full_name": "freqtrade/freqtrade",
+      "url": "https://github.com/freqtrade/freqtrade",
+      "stars": 57642,
+      "pushed_at": "2026-12-07T11:11:13Z",
+      "why": "Seed: open-source crypto trading bot with backtesting and paper trading, still very actively pushed."
+    },
+    {
+      "full_name": "hummingbot/hummingbot",
+      "url": "https://github.com/hummingbot/hummingbot",
+      "stars": 21533,
+      "pushed_at": "2026-12-07T13:19:16Z",
+      "why": "Seed: market-making and arbitrage bots for CEX and DEX, including Solana; pushed today."
+    },
+    {
+      "full_name": "sendaifun/solana-agent-kit",
+      "url": "https://github.com/sendaifun/solana-agent-kit",
+      "stars": 1778,
+      "pushed_at": "2026-05-14T18:46:54Z",
+      "why": "Seed: still the main toolkit for connecting AI agents to Solana protocols, though last push was May 2026."
+    },
+    {
+      "full_name": "openbq-org/OpenBB",
+      "url": "https://github.com/openbq-org/OpenBB",
+      "stars": 76129,
+      "pushed_at": "2026-11-29T20:31:11Z",
+      "why": "Seed: open market data platform for analysts, quants, and AI agents; canonical home moved from OpenBB-finance/OpenBB."
+    },
+    {
+      "full_name": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "stars": 45949,
+      "pushed_at": "2026-12-07T13:13:21Z",
+      "why": "Seed: multi-agent pipeline framework for orchestrated agent graphs; actively pushed."
+    },
+    {
+      "full_name": "crewAIInc/crewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "stars": 61605,
+      "pushed_at": "2026-12-07T11:11:18Z",
+      "why": "Seed: role-based multi-agent orchestration framework, still a leading option and pushed today."
+    },
+    {
+      "full_name": "ZhuLinsen/daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "stars": 76574,
+      "pushed_at": "2026-12-07T10:20:26Z",
+      "why": "New (Jan 2026) LLM-powered multi-market stock analysis with news, dashboards, and scheduled runs; unusually high star/fork counts."
+    },
+    {
+      "full_name": "microsoft/qlib",
+      "url": "https://github.com/microsoft/qlib",
+      "stars": 50909,
+      "pushed_at": "2026-12-07T05:08:49Z",
+      "why": "AI-oriented quant research platform with ML/RL modeling and RD-Agent automation; pushed today."
+    },
+    {
+      "full_name": "ccxt/ccxt",
+      "url": "https://github.com/ccxt/ccxt",
+      "stars": 45115,
+      "pushed_at": "2026-12-07T13:05:35Z",
+      "why": "Unified market-data and trading API across 100+ crypto exchanges; core infra and pushed today."
+    },
+    {
+      "full_name": "agno-agi/agno",
+      "url": "https://github.com/agno-agi/agno",
+      "stars": 43418,
+      "pushed_at": "2026-12-07T14:10:34Z",
+      "why": "Actively developed agent platform for building and orchestrating AI agents; alternative to CrewAI/LangGraph."
+    },
+    {
+      "full_name": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "stars": 39776,
+      "pushed_at": "2026-12-07T10:58:33Z",
+      "why": "New (Apr 2026) multi-agent personal trading agent with backtesting and MCP support."
+    },
+    {
+      "full_name": "QuantConnect/Lean",
+      "url": "https://github.com/QuantConnect/Lean",
+      "stars": 22926,
+      "pushed_at": "2026-12-07T13:39:37Z",
+      "why": "Open-source algorithmic trading engine (Python/C#) for research, backtesting, and live trading."
+    },
+    {
+      "full_name": "vybenetwork/solana-mcp-vybe",
+      "url": "https://github.com/vybenetwork/solana-mcp-vybe",
+      "stars": 3400,
+      "pushed_at": "2026-11-26T17:42:04Z",
+      "why": "New (Apr 2026) Solana MCP server exposing Vybe on-chain and market data to agents."
+    },
+    {
+      "full_name": "wilsonfreitas/awesome-quant",
+      "url": "https://github.com/wilsonfreitas/awesome-quant",
+      "stars": 31128,
+      "pushed_at": "2026-12-07T01:02:49Z",
+      "why": "Actively maintained catalog of quant, market-data, and trading libraries; useful discovery source."
+    }
+  ]
+}
