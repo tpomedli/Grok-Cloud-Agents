@@ -1,0 +1,52 @@
+name: RepoRadar Analyst
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - radar/scanner.json
+  workflow_dispatch:
+
+# The push trigger is limited to scanner.json, so a bot commit that only
+# updates radar/analyst.json cannot retrigger this workflow. The job-level
+# `if` is a second guard.
+permissions:
+  contents: write
+
+jobs:
+  score:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.actor != 'github-actions[bot]' &&
+       !startsWith(github.event.head_commit.message, 'analyst: auto-score'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Score scanner batch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_COMMIT: ${{ github.sha }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 radar/score.py
+
+      - name: Commit analyst.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar/analyst.json
+          if git diff --staged --quiet; then
+            echo "No changes in radar/analyst.json"
+            exit 0
+          fi
+          short=$(git log -1 --format=%h -- radar/scanner.json)
+          git commit -m "analyst: auto-score from scanner ${short}"
+          git push
