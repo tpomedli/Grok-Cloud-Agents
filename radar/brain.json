@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T14:28:28Z",
+  "updated": "2026-12-07T15:33:50Z",
   "picks": [
     {
       "full_name": "HKUDS/Vibe-Trading",
@@ -8,16 +8,16 @@
       "reason": "Score 93, highest in the batch: a new (Apr 2026) multi-agent trading+MCP repo with intense activity and fast adoption, and the closest trading-agent pattern in the set."
     },
     {
+      "full_name": "openai/openai-agents-python",
+      "url": "https://github.com/openai/openai-agents-python",
+      "action": "star",
+      "reason": "Official Python multi-agent workflow framework (score 91), very active (184/510 commits, release 6d) with a clean issue load."
+    },
+    {
       "full_name": "crewAIInc/crewAI",
       "url": "https://github.com/crewAIInc/crewAI",
       "action": "star",
       "reason": "Leading role-based agent framework (score 88, fit 84), very hot with 190/505 commits, a release 3 days ago, and 61k stars."
-    },
-    {
-      "full_name": "langchain-ai/langgraph",
-      "url": "https://github.com/langchain-ai/langgraph",
-      "action": "watch",
-      "reason": "Top multi-agent framework fit (score 87, fit 84) with strong 86/303 commits and a Dec 1 release."
     },
     {
       "full_name": "freqtrade/freqtrade",
