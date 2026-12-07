@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-07T21:06:00Z",
+  "updated": "2026-12-07T21:10:00Z",
   "actions": [
     {"full_name": "HKUDS/Vibe-Trading", "action": "fork", "time": "2026-12-07T21:05:00Z", "result": "fork started (in progress)"},
-    {"full_name": "crewAIInc/crewAI", "action": "star", "time": "2026-12-07T21:05:00Z", "result": "failed: 403 Resource not accessible by integration"},
-    {"full_name": "langchain-ai/langgraph", "action": "watch", "time": "2026-12-07T21:05:00Z", "result": "skipped (out of scope, per Trevor)"},
+    {"full_name": "crewAIInc/crewAI", "action": "star", "time": "2026-12-07T21:10:00Z", "result": "connector 403 on two tries; starred by Trevor manually (per Brain)"},
+    {"full_name": "openai/openai-agents-python", "action": "star", "time": "2026-12-07T21:10:00Z", "result": "connector 403; starred by Trevor manually (per Brain)"},
+    {"full_name": "langchain-ai/langgraph", "action": "watch", "time": "2026-12-07T21:05:00Z", "result": "skipped (replaced in updated picks)"},
     {"full_name": "freqtrade/freqtrade", "action": "watch", "time": "2026-12-07T21:05:00Z", "result": "skipped (out of scope, per Trevor)"},
     {"full_name": "ccxt/ccxt", "action": "watch", "time": "2026-12-07T21:05:00Z", "result": "skipped (out of scope, per Trevor)"}
   ]
