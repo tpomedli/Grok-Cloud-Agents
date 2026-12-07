@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "."
+  command = "true"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Edge auth: netlify/edge-functions/auth.ts (path /*). Do not remove it.
+# Coin pages are rewritten to coin.html.
+
+[[redirects]]
+  from = "/coin/*"
+  to = "/coin.html"
+  status = 200

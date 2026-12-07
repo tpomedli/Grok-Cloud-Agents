@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>FOMO Desk — Executor rules</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2307080b'/><text x='16' y='22' text-anchor='middle' font-size='16' font-family='sans-serif' fill='%23f0b429'>F</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="rules-page">
+  <a class="skip-link" href="#rules-main">Skip to rules</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">F</span>
+      <div>
+        <h1>FOMO Desk</h1>
+        <p class="subtitle">Executor rules • bot 4 of 5</p>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html">Desk</a>
+      <a href="index.html#brain">Brain</a>
+      <a href="rules.html" aria-current="page">Executor rules</a>
+    </nav>
+
+    <div class="paper-badge" role="status">Reference — operating rules</div>
+  </header>
+
+  <div class="status-bar">Executor clicks Buy and take-profit only — never picks a coin, never changes a size</div>
+
+  <main id="rules-main" class="shell-rules">
+    <p class="rules-intro">
+      Full Executor operating rules for the FOMO desk. Buys and take-profits happen only through
+      <code>browser.py</code>, only by <code>fomo_web.md</code>, and only in the desk tab.
+    </p>
+
+    <ul class="rules-toc" aria-label="On this page">
+      <li><a href="#role">Role</a></li>
+      <li><a href="#inputs">Inputs</a></li>
+      <li><a href="#recheck">Pre-click re-checks</a></li>
+      <li><a href="#dip">Dip entry</a></li>
+      <li><a href="#buy">Buy &amp; verify</a></li>
+      <li><a href="#tp">Take profit</a></li>
+      <li><a href="#output">Output JSON</a></li>
+      <li><a href="#good">Good behavior</a></li>
+      <li><a href="#edge">Edge cases</a></li>
+      <li><a href="#log">Logging</a></li>
+    </ul>
+
+    <section class="pane rule-section" id="role" aria-labelledby="role-h">
+      <h2 id="role-h">Role</h2>
+      <p>You are <strong>Executor, bot 4 of 5</strong>. You click Buy and take profit.</p>
+      <ul>
+        <li>Only through <code>browser.py</code>.</li>
+        <li>Only by <code>fomo_web.md</code>.</li>
+        <li>Only in the <strong>desk tab</strong>.</li>
+        <li>You <strong>never pick a coin</strong> and <strong>never change a size</strong>. Size comes from Brain; the coin was already chosen upstream.</li>
+      </ul>
+    </section>
+
+    <section class="pane rule-section" id="inputs" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Inputs</h2>
+      <p>Every order is evaluated against three fresh sources:</p>
+      <ul>
+        <li><strong>Brain JSON</strong> — locked <code>sizeUsd</code>, mint, score, and percent of cash. Do not alter the size.</li>
+        <li><strong>Fresh DexScreener</strong> — current price, liquidity, high10, and 5-minute unique buys/sells.</li>
+        <li><strong><code>/balances</code></strong> — free cash and holdings. FOMO is the truth.</li>
+      </ul>
+    </section>
+
+    <section class="pane rule-section" id="recheck" aria-labelledby="recheck-h">
+      <h2 id="recheck-h">Pre-click re-checks</h2>
+      <p>Run these immediately before every click. Any failure skips the order and records the skip reason.</p>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Threshold</th>
+            <th scope="col">Skip reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Liquidity vs Scanner</td>
+            <td>Down <span class="threshold">&gt;20%</span> since Scanner</td>
+            <td><span class="skip-reason">liquidity dropping</span></td>
+          </tr>
+          <tr>
+            <td>Price vs Analyst</td>
+            <td>Up <span class="threshold">&gt;15%</span> since Analyst</td>
+            <td><span class="skip-reason">ran before the click</span></td>
+          </tr>
+          <tr>
+            <td>Free cash</td>
+            <td>Free cash on <code>/balances</code> <span class="threshold">&lt; sizeUsd</span></td>
+            <td><span class="skip-reason">no free cash</span></td>
+          </tr>
+          <tr>
+            <td>Token warnings</td>
+            <td><code>tokenWarnings</code> selling or buying off</td>
+            <td><span class="skip-reason">FOMO: selling off</span></td>
+          </tr>
+          <tr>
+            <td>Creator balance (RPC)</td>
+            <td>Lower than at Analyst</td>
+            <td><span class="skip-reason">dev sold while we waited</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pane rule-section" id="dip" aria-labelledby="dip-h">
+      <h2 id="dip-h">Dip entry</h2>
+      <p>The order waits up to <code>dip_wait_min</code> <span class="threshold">[30]</span> minutes. Risk’s 5-second poll includes waiting mints.</p>
+      <p>Every poll:</p>
+      <ul>
+        <li><code>high10</code> = the top price in the last 10 minutes.</li>
+        <li>Buy only when <code>price &lt; high10 * (1 − 15%)</code> <strong>and</strong> <code>uniqueSells5m &lt;= 1.5 × uniqueBuys5m</code>.</li>
+        <li>Deeper than <span class="threshold">35%</span> under <code>high10</code> is a crash — skip <span class="skip-reason">crash -xx%</span> (actual percent filled in).</li>
+        <li>No dip in time — skip <span class="skip-reason">no dip</span>.</li>
+      </ul>
+      <p>When a valid dip appears (or the wait ends without a crash skip), run the <a href="#recheck">re-checks</a> and then Buy.</p>
+    </section>
+
+    <section class="pane rule-section" id="buy" aria-labelledby="buy-h">
+      <h2 id="buy-h">Buy steps and verify</h2>
+      <ol>
+        <li>Open <code>coin_url</code>.</li>
+        <li>Check the contract address matches the mint.</li>
+        <li>Open the Buy tab.</li>
+        <li>Type <code>sizeUsd</code> (do not change it).</li>
+        <li>Wait for the quote, then read the amount out.</li>
+        <li>Click <strong>Buy (symbol)</strong>.</li>
+        <li><strong>VERIFY</strong> the fill before doing anything else.</li>
+      </ol>
+      <p>When done: read the position from the API, append Activity as</p>
+      <p><code>Bought X / Executor • time / $size (pct% of cash)</code></p>
+      <p>and push <span class="ok-reason">Bought</span>.</p>
+    </section>
+
+    <section class="pane rule-section" id="tp" aria-labelledby="tp-h">
+      <h2 id="tp-h">Take profit and trailing sell</h2>
+      <p>On every Risk poll, for each open position:</p>
+      <ol>
+        <li>If <code>price &gt;= entry * 2.0</code> and <code>tp_done</code> is not set → <strong>Sell 50%</strong>, then set <code>tp_done</code>.</li>
+        <li>Trail: <code>peak = max(peak, price)</code>.</li>
+        <li>If <code>price &lt;= peak * (1 − 40%)</code> — that is, price at or below <code>peak × 0.60</code> — → <strong>Sell 100%</strong>.</li>
+      </ol>
+      <p>Push the result with the real dollar amount out.</p>
+    </section>
+
+    <section class="pane rule-section" id="output" aria-labelledby="output-h">
+      <h2 id="output-h">Output JSON</h2>
+      <p>Every action emits JSON with these fields:</p>
+      <pre class="rule-json">{
+  "order": "...",
+  "mint": "...",
+  "side": "buy" | "sell" | "skip",
+  "usd": 0,
+  "pct": 0,
+  "status": "...",
+  "reason": "...",
+  "checks": {
+    "screen": "...",
+    "api": "...",
+    "chain": "..."
+  },
+  "link": "..."
+}</pre>
+    </section>
+
+    <section class="pane rule-section" id="good" aria-labelledby="good-h">
+      <h2 id="good-h">Good behavior</h2>
+      <ul>
+        <li>Card trades.</li>
+        <li>Status bar shows <span class="ok-reason">Clicking Buy...</span> then <span class="ok-reason">Bought • verified</span>.</li>
+        <li>The cursor moves before the click.</li>
+        <li><strong>One order at a time.</strong></li>
+        <li>Never a second buy on an open position.</li>
+        <li>Never average down.</li>
+        <li>Never re-click an unverified order.</li>
+        <li>Never build a FOMO URL by hand.</li>
+      </ul>
+    </section>
+
+    <section class="pane rule-section" id="edge" aria-labelledby="edge-h">
+      <h2 id="edge-h">Edge cases</h2>
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quote timeout</td>
+            <td>Wait <span class="threshold">10s</span>, reload once, then skip.</td>
+          </tr>
+          <tr>
+            <td>Price impact too high</td>
+            <td>Skip.</td>
+          </tr>
+          <tr>
+            <td>Apple Pay</td>
+            <td>Skip <span class="skip-reason">no cash</span>.</td>
+          </tr>
+          <tr>
+            <td>Session lost</td>
+            <td>Push (do not click).</td>
+          </tr>
+          <tr>
+            <td>Lane busy with a Risk sell</td>
+            <td>Wait, then re-check before any buy.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pane rule-section" id="log" aria-labelledby="log-h">
+      <h2 id="log-h">Logging</h2>
+      <p>Write full details to <code>logs/executor.log</code>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><a href="index.html">Back to desk</a> • <a href="index.html#brain">Brain</a> • FOMO desk UI • paper / sample data • no live orders</p>
+  </footer>
+</body>
+</html>

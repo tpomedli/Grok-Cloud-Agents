@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>FOMO Desk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2307080b'/><text x='16' y='22' text-anchor='middle' font-size='16' font-family='sans-serif' fill='%23f0b429'>F</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to desk</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">F</span>
+      <div>
+        <h1>FOMO Desk</h1>
+        <p class="subtitle">Executor lane • paper trading</p>
+      </div>
+    </div>
+
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html" id="nav-desk" aria-current="page">Desk</a>
+      <a href="index.html#brain" id="nav-brain">Brain</a>
+      <a href="rules.html">Executor rules</a>
+    </nav>
+
+    <div id="paper-mode-badge" class="paper-badge" data-testid="paper-mode-badge" role="status">
+      Paper mode — sample data
+    </div>
+
+    <section class="balances" id="balances-panel" data-testid="balances-panel" aria-labelledby="balances-heading">
+      <h2 id="balances-heading" class="visually-hidden">Balances</h2>
+      <div class="bal-item">
+        <span class="bal-label" id="free-cash-label">Free cash</span>
+        <strong id="free-cash" data-testid="free-cash" aria-labelledby="free-cash-label">—</strong>
+      </div>
+      <div class="bal-item">
+        <span class="bal-label" id="equity-label">Equity</span>
+        <strong id="equity" data-testid="equity" aria-labelledby="equity-label">—</strong>
+      </div>
+    </section>
+  </header>
+
+  <div id="status-bar" class="status-bar" data-testid="status-bar" role="status" aria-live="polite" aria-atomic="true">
+    Ready • paper mode
+  </div>
+
+  <main id="main" class="shell">
+    <section class="pane desk-pane" aria-labelledby="desk-heading">
+      <div class="pane-head">
+        <div class="tabs" role="tablist" aria-label="Desk views">
+          <button type="button" role="tab" id="tab-desk" data-testid="tab-desk" aria-selected="true" aria-controls="panel-desk">Desk</button>
+          <button type="button" role="tab" id="tab-buy" data-testid="tab-buy" aria-selected="false" aria-controls="panel-buy">Buy</button>
+          <button type="button" role="tab" id="tab-brain" data-testid="tab-brain" aria-selected="false" aria-controls="panel-brain">Brain</button>
+        </div>
+        <h2 id="desk-heading">Candidates</h2>
+      </div>
+
+      <div id="panel-desk" class="tab-panel" role="tabpanel" aria-labelledby="tab-desk" data-testid="panel-desk">
+        <div id="coin-grid" class="coin-grid" data-testid="coin-grid"></div>
+      </div>
+
+      <div id="panel-buy" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-buy" data-testid="panel-buy" hidden>
+        <form id="buy-form" class="buy-form" data-testid="buy-form" autocomplete="off" onsubmit="return false;">
+          <div class="buy-meta">
+            <div class="buy-symbol-row">
+              <span id="buy-symbol" class="buy-symbol" data-testid="buy-symbol">—</span>
+              <span id="buy-score" class="pill" data-testid="buy-score">Score —</span>
+            </div>
+            <label class="field-label" for="contract-address">Contract address</label>
+            <code id="contract-address" class="contract" data-testid="contract-address" aria-label="Contract address">—</code>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="buy-amount-usd">Amount in USD</label>
+            <div class="input-wrap">
+              <span class="prefix" aria-hidden="true">$</span>
+              <input
+                type="number"
+                id="buy-amount-usd"
+                name="sizeUsd"
+                data-testid="amount-usd"
+                aria-label="Amount in USD"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="0.00">
+            </div>
+            <p id="size-hint" class="hint" data-testid="size-hint">Size from Brain</p>
+          </div>
+
+          <div id="quote-panel" class="quote" data-testid="quote" aria-live="polite" aria-label="Quote">
+            <div class="quote-row">
+              <span>Amount out</span>
+              <strong id="quote-amount-out" data-testid="quote-amount-out">Waiting for quote…</strong>
+            </div>
+            <div class="quote-row">
+              <span>Price impact</span>
+              <strong id="quote-price-impact" data-testid="quote-price-impact">—</strong>
+            </div>
+          </div>
+
+          <ul id="checks-list" class="checks" data-testid="checks-list" aria-label="Pre-click re-checks"></ul>
+
+          <button type="button" id="buy-button" class="buy-button" data-testid="buy-button" aria-label="Buy">
+            Buy
+          </button>
+          <p class="fine-print">Simulated fill only. This page does not connect to a wallet, exchange, or payment method, and it does not move money.</p>
+        </form>
+      </div>
+
+      <div id="panel-brain" class="tab-panel is-hidden" role="tabpanel" aria-labelledby="tab-brain" data-testid="panel-brain" hidden>
+        <div id="brain" class="brain-root" data-testid="brain-root">
+          <p class="empty">Loading Brain…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pane positions-pane" aria-labelledby="positions-heading">
+      <h2 id="positions-heading">Open positions</h2>
+      <div id="guard-cards" class="guard-cards" data-testid="guard-cards" aria-label="Guarding"></div>
+      <div id="queue-strip" class="queue-strip" data-testid="queue-strip" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table id="positions-table" data-testid="positions-table">
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Sell</th>
+              <th scope="col">Mint</th>
+              <th scope="col">Entry</th>
+              <th scope="col">Current</th>
+              <th scope="col">High10</th>
+              <th scope="col">Peak</th>
+              <th scope="col">TP done</th>
+              <th scope="col">Trail stop</th>
+              <th scope="col">Take-profit</th>
+            </tr>
+          </thead>
+          <tbody id="positions-body" data-testid="positions-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pane activity-pane" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Activity</h2>
+      <ol id="activity-feed" class="activity" data-testid="activity-feed" reversed></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>FOMO desk UI • paper / sample data • no live orders • <a href="index.html#brain">Brain</a> • <a href="rules.html">Executor rules</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
