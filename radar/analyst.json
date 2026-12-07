@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07T14:26:33Z",
-  "source_commit": "4c0f02d",
+  "updated": "2026-12-07T15:32:29Z",
+  "source_commit": "0edad12",
   "items": [
     {
       "full_name": "HKUDS/Vibe-Trading",
@@ -10,6 +10,15 @@
       "maintenance": 99,
       "fit": 82,
       "rationale": "New (Apr 2026) multi-agent trading+MCP repo with intense activity and fast adoption; closest trading-agent pattern in the batch."
+    },
+    {
+      "full_name": "openai/openai-agents-python",
+      "score": 91,
+      "activity": 96,
+      "adoption": 91,
+      "maintenance": 99,
+      "fit": 83,
+      "rationale": "Official Python multi-agent workflow framework, very active (184/510 commits, release 6d) with a clean issue load."
     },
     {
       "full_name": "crewAIInc/crewAI",
@@ -27,7 +36,7 @@
       "adoption": 93,
       "maintenance": 83,
       "fit": 84,
-      "rationale": "Top multi-agent framework fit with strong 86/303 commits and a Dec 1 release; 541 open issues are moderate for its size."
+      "rationale": "Top multi-agent framework fit with strong 87/304 commits and a release today; 540 open issues are moderate for its size."
     },
     {
       "full_name": "freqtrade/freqtrade",
@@ -39,13 +48,13 @@
       "rationale": "Very high Python-bot activity (129/664 commits 30/90d, release 7d) and elite adoption; CEX-centric so mid stack-fit."
     },
     {
-      "full_name": "agno-agi/agno",
-      "score": 82,
-      "activity": 97,
-      "adoption": 91,
-      "maintenance": 56,
-      "fit": 80,
-      "rationale": "Active Python agent platform (release today, 223/531 commits) and strong framework fit; 2034 open issues weigh on maintenance."
+      "full_name": "google/adk-python",
+      "score": 84,
+      "activity": 99,
+      "adoption": 87,
+      "maintenance": 66,
+      "fit": 82,
+      "rationale": "Google's Python agent toolkit with heavy recent commits (209/1299) and a Dec 3 release; 764 open issues weigh on maintenance."
     },
     {
       "full_name": "ccxt/ccxt",
@@ -57,15 +66,6 @@
       "rationale": "Core CEX trading API with extreme commit/release cadence and 45k stars; useful infra, not Jupiter/Raydium."
     },
     {
-      "full_name": "ZhuLinsen/daily_stock_analysis",
-      "score": 81,
-      "activity": 92,
-      "adoption": 94,
-      "maintenance": 99,
-      "fit": 50,
-      "rationale": "Explosive new (Jan 2026) LLM stock analyzer, very active; adoption numbers look anomalous (59k forks on 76k stars)."
-    },
-    {
       "full_name": "hummingbot/hummingbot",
       "score": 80,
       "activity": 78,
@@ -73,6 +73,15 @@
       "maintenance": 88,
       "fit": 75,
       "rationale": "Steady Python CEX/DEX bot with Solana topic, recent v2.18 and solid stars; closer fit than generic CEX bots."
+    },
+    {
+      "full_name": "omnigent-ai/omnigent",
+      "score": 77,
+      "activity": 100,
+      "adoption": 83,
+      "maintenance": 48,
+      "fit": 72,
+      "rationale": "Very hot agent meta-harness (1672 commits/30d) but coding-agent-oriented, and 2738 open issues crush maintenance."
     },
     {
       "full_name": "openbq-org/OpenBB",
@@ -84,31 +93,40 @@
       "rationale": "Huge Python market-data platform (76k stars, custom license present); moderate recent commits and only mid fit for execution."
     },
     {
-      "full_name": "QuantConnect/Lean",
-      "score": 70,
-      "activity": 68,
-      "adoption": 82,
+      "full_name": "jesse-ai/jesse",
+      "score": 72,
+      "activity": 62,
+      "adoption": 71,
+      "maintenance": 99,
+      "fit": 64,
+      "rationale": "Solid Python crypto/stock bot with strong backtesting (50/193 commits) and a clean issue load, but no GitHub releases."
+    },
+    {
+      "full_name": "Drakkar-Software/OctoBot",
+      "score": 65,
+      "activity": 56,
+      "adoption": 68,
+      "maintenance": 66,
+      "fit": 68,
+      "rationale": "Python crypto bot with AI/paper-trading and a Solana topic; only 5 commits in 30d and a mid-Oct release."
+    },
+    {
+      "full_name": "alsk1992/CloddsBot",
+      "score": 65,
+      "activity": 30,
+      "adoption": 65,
       "maintenance": 75,
-      "fit": 58,
-      "rationale": "Actively committed Python/C# trading engine, but latest GitHub release is 2017 and fit is traditional markets, not Solana."
+      "fit": 86,
+      "rationale": "Closest Solana-DEX/pumpswap execution+risk agent in the new set, but 0 commits in 30d and last release in September."
     },
     {
-      "full_name": "microsoft/qlib",
-      "score": 62,
-      "activity": 34,
-      "adoption": 91,
-      "maintenance": 83,
-      "fit": 48,
-      "rationale": "Large AI-quant platform but almost idle on default branch (1/5 commits 30/90d) despite a push today; weak desk fit."
-    },
-    {
-      "full_name": "vybenetwork/solana-mcp-vybe",
+      "full_name": "roan-maverick/ai-trading-strategy-agents",
       "score": 56,
-      "activity": 29,
-      "adoption": 64,
-      "maintenance": 39,
-      "fit": 83,
-      "rationale": "High Solana-MCP fit for agent data, but no license, no releases, and only 1 commit in 30d on a tiny metadata repo."
+      "activity": 26,
+      "adoption": 28,
+      "maintenance": 99,
+      "fit": 76,
+      "rationale": "On-theme Python LLM swarm of quant agents, but brand-new (Nov 27), 54 stars, 3 commits, and no releases."
     },
     {
       "full_name": "sendaifun/solana-agent-kit",
@@ -117,16 +135,7 @@
       "adoption": 59,
       "maintenance": 56,
       "fit": 85,
-      "rationale": "Best raw Solana-agent fit, but 0 commits in 90d (last push May 2026) and a 2025-07 release crush activity."
-    },
-    {
-      "full_name": "wilsonfreitas/awesome-quant",
-      "score": 49,
-      "activity": 51,
-      "adoption": 84,
-      "maintenance": 30,
-      "fit": 30,
-      "rationale": "Popular, still-updated quant catalog, but no license, no releases, and it's a list rather than an integrable tool."
+      "rationale": "Best raw Solana-agent toolkit fit, but 0 commits in 90d (last push May 2026) and a 2025-07 release crush activity."
     }
   ]
 }
