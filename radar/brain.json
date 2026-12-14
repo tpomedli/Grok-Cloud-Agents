@@ -1,35 +1,29 @@
 {
-  "updated": "2026-12-07T15:33:50Z",
+  "updated": "2026-12-14T15:24:58.828Z",
   "picks": [
+    {
+      "full_name": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "action": "watch",
+      "reason": "Scores 88 with top multi-agent framework fit, commits rose to 115/345 and it released Dec 12; never acted on last week."
+    },
+    {
+      "full_name": "deepset-ai/haystack",
+      "url": "https://github.com/deepset-ai/haystack",
+      "action": "try",
+      "reason": "New at 86: very active Python agent/RAG orchestration framework with MCP (265/839 commits, release Dec 10)."
+    },
     {
       "full_name": "HKUDS/Vibe-Trading",
       "url": "https://github.com/HKUDS/Vibe-Trading",
-      "action": "try",
-      "reason": "Score 93, highest in the batch: a new (Apr 2026) multi-agent trading+MCP repo with intense activity and fast adoption, and the closest trading-agent pattern in the set."
-    },
-    {
-      "full_name": "openai/openai-agents-python",
-      "url": "https://github.com/openai/openai-agents-python",
-      "action": "star",
-      "reason": "Official Python multi-agent workflow framework (score 91), very active (184/510 commits, release 6d) with a clean issue load."
-    },
-    {
-      "full_name": "crewAIInc/crewAI",
-      "url": "https://github.com/crewAIInc/crewAI",
-      "action": "star",
-      "reason": "Leading role-based agent framework (score 88, fit 84), very hot with 190/505 commits, a release 3 days ago, and 61k stars."
-    },
-    {
-      "full_name": "freqtrade/freqtrade",
-      "url": "https://github.com/freqtrade/freqtrade",
       "action": "watch",
-      "reason": "Very high Python-bot activity (129/664 commits 30/90d, release 7d) and elite adoption, at score 84."
+      "reason": "Still top at 93 as the most active multi-agent trading+MCP repo; already forked, so watch for updates."
     },
     {
-      "full_name": "ccxt/ccxt",
-      "url": "https://github.com/ccxt/ccxt",
+      "full_name": "hummingbot/hummingbot",
+      "url": "https://github.com/hummingbot/hummingbot",
       "action": "watch",
-      "reason": "Core CEX trading API with extreme commit/release cadence and 45k stars (score 82); useful infra."
+      "reason": "Python CEX/DEX trading bot with a Solana topic (score 76), but activity slowed, so watch before acting."
     }
   ]
 }
