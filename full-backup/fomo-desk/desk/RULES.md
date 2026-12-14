@@ -10,7 +10,7 @@ This file is the rules source of truth. Older docs that disagree should be treat
 
 - Mode is **paper** (`settings.mode=paper`; env `FOMO_MODE` overrides). Starting paper cash is **$1,000** (`paper_start_cash_usd` / `paper_starting_cash`). The desk stays paper-only until every exit rule has been seen firing.
 - Brain never picks coins. It sizes only Analyst **pass** candidates. Once a positive size is published on `bus.executor` for a mint, that size is locked (`brain_emissions`) and is never re-emitted or changed. Executor stores Brain's `size_usd` and does not alter it.
-- Night window: from `night_reset_hour=12` in `night_timezone=America/Chicago` (noon CT) to the next noon. `night_key` is the window start in UTC ISO (currently a noon-CT start is `…T18:00:00Z`).
+- Night window: from `night_reset_hour=20` in `night_timezone=America/Chicago` (8 PM CT) to 8 PM CT the next day. `night_key` is the window start in UTC ISO (an 8 PM CST start is `…T02:00:00Z` the next UTC day; `…T01:00:00Z` during CDT).
 - Night loss stop: no new buys when night loss ≥ `night_loss_stop_pct=0.10` (10%) of session-start equity. Risk sets `desk_flags.no_buys_tonight` and publishes `bus.brain` `{type: risk_no_buys_tonight}`. This is a buy block, not a sell. Brain also enforces the same math before sizing (`brain_sizer.size_position`).
 - Mid-night paper-test reset: `desk_flags` key `night_loss_reset` (see changelog). While `night_key` matches this night, both Brain (`brain.night_loss_reset`, `brain.night_pnl`) and Risk (`Guard.night_reset`, `Guard.check_night_loss`) count only sells with `ts >= since_ts` and open positions opened at/after `since_ts`, against the payload equity.
 
@@ -130,3 +130,4 @@ All buys and sells in paper mode go through `db.paper_fill` (mode must be paper)
 - FOMO token-warnings and a live venue API are not configured; those checks stay "unavailable".
 - Helius: `risk/helius_feed.py` is a paper-mode prototype (key from env `HELIUS_API_KEY` in a private env file; never log it). The feed is documented in-code as not wired into exit decisions. The stale-price **alert** path will treat a recent `helius_prices` row as fresh if that table exists.
 - No regime or lessons table is written today; RED/QUIET/lesson skips are implemented but idle.
+- **2026-12-13, ~10:15 AM America/Chicago** — Trevor: trading night now starts at 8 PM CT. `night_reset_hour` changed 12 → 20 (night trade count, night loss stop and session-start equity all reset at 8 PM CT). Desk was paused at the time; nothing restarted.
