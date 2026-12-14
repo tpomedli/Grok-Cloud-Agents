@@ -1,5 +1,12 @@
 # Recommended repos
 
+## 2026-12-14
+
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph), watch, Scores 88 with top multi-agent framework fit, commits rose to 115/345 and it released Dec 12; never acted on last week.
+- [deepset-ai/haystack](https://github.com/deepset-ai/haystack), try, New at 86: very active Python agent/RAG orchestration framework with MCP (265/839 commits, release Dec 10).
+- [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading), watch, Still top at 93 as the most active multi-agent trading+MCP repo; already forked, so watch for updates.
+- [hummingbot/hummingbot](https://github.com/hummingbot/hummingbot), watch, Python CEX/DEX trading bot with a Solana topic (score 76), but activity slowed, so watch before acting.
+
 ## 2026-12-07
 
 - [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading), try, Score 93, highest in the batch: a new (Apr 2026) multi-agent trading+MCP repo with intense activity and fast adoption, and the closest trading-agent pattern in the set.
