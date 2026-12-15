@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14T15:22:47Z",
-  "source_commit": "5ad16a7",
+  "updated": "2026-12-15T02:02:42Z",
+  "source_commit": "3c3d87f",
   "items": [
     {
       "full_name": "HKUDS/Vibe-Trading",
@@ -9,7 +9,7 @@
       "adoption": 95,
       "maintenance": 99,
       "fit": 82,
-      "rationale": "Still the most active multi-agent trading+MCP repo (905/2389 commits 30/90d, 40k stars, clean issues); closest trading-agent pattern."
+      "rationale": "Still the most active multi-agent trading+MCP repo (844/2376 commits 30/90d, ~40k stars, clean issues); closest trading-agent pattern."
     },
     {
       "full_name": "openai/openai-agents-python",
@@ -18,7 +18,7 @@
       "adoption": 91,
       "maintenance": 99,
       "fit": 83,
-      "rationale": "Official Python multi-agent framework, activity up (275/589 commits, release Dec 9) with a clean issue load."
+      "rationale": "Official Python multi-agent framework, very active (287/601 commits, release Dec 9) with a clean issue load."
     },
     {
       "full_name": "crewAIInc/crewAI",
@@ -27,16 +27,16 @@
       "adoption": 94,
       "maintenance": 75,
       "fit": 84,
-      "rationale": "Leading role-based agent framework, very active (185/518 commits, release Dec 11); open issues fell to 1123 but load is still heavy."
+      "rationale": "Leading role-based agent framework, very active (186/512 commits, release Dec 11); 1147 open issues keep maintenance heavy."
     },
     {
       "full_name": "langchain-ai/langgraph",
       "score": 88,
-      "activity": 91,
+      "activity": 90,
       "adoption": 93,
       "maintenance": 83,
       "fit": 84,
-      "rationale": "Top multi-agent framework fit; commits rose to 115/345 and it released Dec 12; 532 open issues are moderate for its size."
+      "rationale": "Top multi-agent framework fit, active (112/348 commits) with a release today; 534 open issues are moderate for its size."
     },
     {
       "full_name": "deepset-ai/haystack",
@@ -45,25 +45,34 @@
       "adoption": 84,
       "maintenance": 88,
       "fit": 76,
-      "rationale": "New: mature Python agent/RAG orchestration framework with MCP, very active (265/839 commits, release Dec 10); pipelines/RAG rather than role-based agent teams."
+      "rationale": "Mature Python agent/RAG orchestration framework with MCP, very active (265/836 commits, release Dec 10); pipelines/RAG rather than role-based agent teams."
     },
     {
       "full_name": "freqtrade/freqtrade",
-      "score": 85,
-      "activity": 96,
+      "score": 84,
+      "activity": 94,
       "adoption": 91,
       "maintenance": 99,
       "fit": 60,
-      "rationale": "Very active Python crypto bot (167/675 commits, release Nov 30) with elite adoption; CEX-centric so mid stack fit."
+      "rationale": "Very active Python crypto bot (167/666 commits, release Nov 30) with elite adoption; CEX-centric so mid stack fit."
     },
     {
-      "full_name": "omnigent-ai/omnigent",
-      "score": 77,
+      "full_name": "ccxt/ccxt",
+      "score": 82,
       "activity": 100,
-      "adoption": 83,
-      "maintenance": 48,
+      "adoption": 90,
+      "maintenance": 75,
+      "fit": 65,
+      "rationale": "Core CEX trading API with extreme commit/release cadence and 45k stars; useful infra, not Jupiter/Raydium."
+    },
+    {
+      "full_name": "paperclipai/paperclip",
+      "score": 82,
+      "activity": 100,
+      "adoption": 98,
+      "maintenance": 56,
       "fit": 72,
-      "rationale": "Extremely active agent meta-harness (2189 commits/30d) but coding-agent oriented, and 2778 open issues crush maintenance."
+      "rationale": "New: trending TypeScript orchestration app for agent teams, extremely active (1523 commits/30d) with 122k stars, but 6904 open issues and a coding-agent/work-management focus."
     },
     {
       "full_name": "hummingbot/hummingbot",
@@ -72,7 +81,7 @@
       "adoption": 82,
       "maintenance": 88,
       "fit": 75,
-      "rationale": "Python CEX/DEX bot with a Solana topic, but default-branch activity slowed (3 commits in 30d, last commit Nov 18)."
+      "rationale": "Python CEX/DEX bot with a Solana topic, but default branch still quiet (3 commits in 30d, last commit Nov 18)."
     },
     {
       "full_name": "openbq-org/OpenBB",
@@ -84,13 +93,13 @@
       "rationale": "Huge Python market-data platform (76k stars, custom license present); moderate recent commits and only mid fit for execution."
     },
     {
-      "full_name": "kyegomez/swarms",
-      "score": 71,
-      "activity": 80,
-      "adoption": 71,
-      "maintenance": 48,
-      "fit": 80,
-      "rationale": "New: active Python multi-agent orchestration framework (298/698 commits), but 701 open issues for 7.4k stars and latest release is from Dec 2024."
+      "full_name": "microsoft/FreeHand",
+      "score": 70,
+      "activity": 71,
+      "adoption": 83,
+      "maintenance": 66,
+      "fit": 62,
+      "rationale": "New (Nov 2026) Python agent-harness research repo with fast adoption and 182 commits in 30d, but coding/terminal-agent focused, no releases, and 431 open issues."
     },
     {
       "full_name": "Drakkar-Software/OctoBot",
@@ -102,13 +111,22 @@
       "rationale": "Python crypto bot with AI/paper trading and a Solana topic; only 5 commits in 30d (last Nov 19) and an Oct release."
     },
     {
-      "full_name": "alsk1992/CloddsBot",
-      "score": 59,
-      "activity": 6,
+      "full_name": "microsoft/qlib",
+      "score": 62,
+      "activity": 34,
+      "adoption": 91,
+      "maintenance": 83,
+      "fit": 48,
+      "rationale": "Large AI-quant platform but nearly idle on default branch (1/5 commits 30/90d, last Dec 7); weak desk fit."
+    },
+    {
+      "full_name": "vybenetwork/solana-swap-api",
+      "score": 62,
+      "activity": 44,
       "adoption": 65,
-      "maintenance": 75,
-      "fit": 86,
-      "rationale": "Strong Solana-DEX/pumpswap execution+risk fit, but no commits in 90d (last commit Sep 12) and a September release."
+      "maintenance": 39,
+      "fit": 90,
+      "rationale": "New: best Solana execution fit in the batch (Jupiter/Raydium/pumpfun/Meteora router for trading bots), but no license, no releases, and modest activity (10/44 commits)."
     },
     {
       "full_name": "sendaifun/solana-agent-kit",
