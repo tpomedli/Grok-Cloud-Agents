@@ -1,96 +1,110 @@
 {
-  "updated": "2026-12-14T15:17:48.454Z",
+  "updated": "2026-12-15T01:57:08.963Z",
   "items": [
     {
       "full_name": "freqtrade/freqtrade",
       "url": "https://github.com/freqtrade/freqtrade",
-      "stars": 57932,
-      "pushed_at": "2026-12-14T15:06:15Z",
+      "stars": 57943,
+      "pushed_at": "2026-12-14T06:18:29Z",
       "why": "Seed: crypto trading bot with backtesting/paper trading."
     },
     {
       "full_name": "hummingbot/hummingbot",
       "url": "https://github.com/hummingbot/hummingbot",
-      "stars": 21742,
-      "pushed_at": "2026-12-14T14:38:06Z",
-      "why": "Seed: market-making/arbitrage bots for CEX+DEX."
+      "stars": 21746,
+      "pushed_at": "2026-11-18T13:29:45Z",
+      "why": "Seed: market-making/arbitrage bots for CEX+DEX incl. Solana; last commit Nov 18."
     },
     {
       "full_name": "sendaifun/solana-agent-kit",
       "url": "https://github.com/sendaifun/solana-agent-kit",
       "stars": 1785,
-      "pushed_at": "2026-12-11T05:08:51Z",
-      "why": "Seed: AI agents acting/trading on Solana."
+      "pushed_at": "2026-05-14T18:46:54Z",
+      "why": "Seed: AI agents acting/trading on Solana; stale since May 2026."
     },
     {
       "full_name": "openbq-org/OpenBB",
       "url": "https://github.com/openbq-org/OpenBB",
-      "stars": 76358,
-      "pushed_at": "2026-12-14T15:00:50Z",
-      "why": "Seed: free market data platform."
+      "stars": 76365,
+      "pushed_at": "2026-11-29T20:30:53Z",
+      "why": "Seed: free market data platform (listed by GitHub as openbq-org/OpenBB)."
     },
     {
       "full_name": "langchain-ai/langgraph",
       "url": "https://github.com/langchain-ai/langgraph",
-      "stars": 46314,
-      "pushed_at": "2026-12-14T15:17:04Z",
+      "stars": 46327,
+      "pushed_at": "2026-12-14T22:24:32Z",
       "why": "Seed: graph-based multi-agent pipelines."
     },
     {
       "full_name": "crewAIInc/crewAI",
       "url": "https://github.com/crewAIInc/crewAI",
-      "stars": 61869,
-      "pushed_at": "2026-12-14T15:02:49Z",
+      "stars": 61880,
+      "pushed_at": "2026-12-14T16:54:55Z",
       "why": "Seed: role-based agent teams."
     },
     {
       "full_name": "HKUDS/Vibe-Trading",
       "url": "https://github.com/HKUDS/Vibe-Trading",
-      "stars": 40061,
-      "pushed_at": "2026-12-14T14:08:09Z",
+      "stars": 40074,
+      "pushed_at": "2026-12-14T14:46:48Z",
       "why": "Multi-agent trading + MCP, closest trading-agent pattern."
     },
     {
       "full_name": "openai/openai-agents-python",
       "url": "https://github.com/openai/openai-agents-python",
-      "stars": 31239,
-      "pushed_at": "2026-12-14T14:40:18Z",
+      "stars": 31247,
+      "pushed_at": "2026-12-15T01:39:29Z",
       "why": "Lightweight multi-agent workflow framework."
-    },
-    {
-      "full_name": "omnigent-ai/omnigent",
-      "url": "https://github.com/omnigent-ai/omnigent",
-      "stars": 11800,
-      "pushed_at": "2026-12-14T15:16:16Z",
-      "why": "Agent meta-harness orchestrating coding agents, very active."
     },
     {
       "full_name": "deepset-ai/haystack",
       "url": "https://github.com/deepset-ai/haystack",
-      "stars": 27228,
-      "pushed_at": "2026-12-14T14:59:29Z",
-      "why": "Agent/RAG orchestration framework, pushed today."
+      "stars": 27231,
+      "pushed_at": "2026-12-14T15:16:58Z",
+      "why": "Agent/RAG orchestration framework with MCP."
     },
     {
-      "full_name": "kyegomez/swarms",
-      "url": "https://github.com/kyegomez/swarms",
-      "stars": 7445,
-      "pushed_at": "2026-12-14T03:32:31Z",
-      "why": "Multi-agent orchestration framework, active."
+      "full_name": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "stars": 121943,
+      "pushed_at": "2026-12-15T01:48:16Z",
+      "why": "Trending open-source orchestration app for managing teams of agents."
+    },
+    {
+      "full_name": "microsoft/FreeHand",
+      "url": "https://github.com/microsoft/FreeHand",
+      "stars": 11832,
+      "pushed_at": "2026-12-14T03:32:44Z",
+      "why": "New (Nov 2026) Microsoft agent-harness research repo, fast adoption."
     },
     {
       "full_name": "Drakkar-Software/OctoBot",
       "url": "https://github.com/Drakkar-Software/OctoBot",
-      "stars": 7049,
-      "pushed_at": "2026-12-14T01:49:46Z",
-      "why": "Crypto trading bot with AI/grid/DCA strategies, active."
+      "stars": 7051,
+      "pushed_at": "2026-11-19T15:42:00Z",
+      "why": "Crypto trading bot with AI/grid/DCA strategies and Solana topic."
     },
     {
-      "full_name": "alsk1992/CloddsBot",
-      "url": "https://github.com/alsk1992/CloddsBot",
-      "stars": 3179,
-      "pushed_at": "2026-12-14T11:20:06Z",
-      "why": "Autonomous AI trading agent incl. Solana DEXs."
+      "full_name": "vybenetwork/solana-swap-api",
+      "url": "https://github.com/vybenetwork/solana-swap-api",
+      "stars": 3382,
+      "pushed_at": "2026-12-14T20:27:29Z",
+      "why": "Solana swap API and router for trading bots."
+    },
+    {
+      "full_name": "ccxt/ccxt",
+      "url": "https://github.com/ccxt/ccxt",
+      "stars": 45223,
+      "pushed_at": "2026-12-13T16:28:10Z",
+      "why": "Unified crypto exchange trading/market-data API, 100+ exchanges."
+    },
+    {
+      "full_name": "microsoft/qlib",
+      "url": "https://github.com/microsoft/qlib",
+      "stars": 51076,
+      "pushed_at": "2026-12-07T05:07:10Z",
+      "why": "AI-oriented quant investment platform for research and backtesting."
     }
   ]
 }
