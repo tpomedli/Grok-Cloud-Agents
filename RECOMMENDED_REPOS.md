@@ -1,5 +1,11 @@
 # Recommended repos
 
+## 2026-12-21
+
+- [OpenByteInc/QuantDinger](https://github.com/OpenByteInc/QuantDinger), try, New at 86 (fit 84): self-hosted Python agentic trading OS with multi-agent, MCP, backtesting, stocks and risk controls; active with a release today and few open issues. Star-worthy, so Trevor stars it himself if he wants.
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph), try, Score 88 with top multi-agent framework fit (84), active (108/346 commits, release Dec 18); its earlier watch was skipped, so try it instead of re-issuing watch.
+- [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api), watch, Best Solana execution fit in the batch (fit 90, score 63): a Jupiter/Raydium/pumpfun/Meteora router for trading bots, but no license, no releases and modest activity (13/47 commits).
+
 ## 2026-12-14
 
 - [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph), watch, Scores 88 with top multi-agent framework fit, commits rose to 115/345 and it released Dec 12; never acted on last week.
