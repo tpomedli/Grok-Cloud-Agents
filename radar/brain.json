@@ -1,29 +1,23 @@
 {
-  "updated": "2026-12-14T15:24:58.828Z",
+  "updated": "2026-12-21T15:36:46.389Z",
   "picks": [
+    {
+      "full_name": "OpenByteInc/QuantDinger",
+      "url": "https://github.com/OpenByteInc/QuantDinger",
+      "action": "try",
+      "reason": "New at 86 (fit 84): self-hosted Python agentic trading OS with multi-agent, MCP, backtesting, stocks and risk controls; active with a release today and few open issues. Star-worthy, so Trevor stars it himself if he wants."
+    },
     {
       "full_name": "langchain-ai/langgraph",
       "url": "https://github.com/langchain-ai/langgraph",
-      "action": "watch",
-      "reason": "Scores 88 with top multi-agent framework fit, commits rose to 115/345 and it released Dec 12; never acted on last week."
-    },
-    {
-      "full_name": "deepset-ai/haystack",
-      "url": "https://github.com/deepset-ai/haystack",
       "action": "try",
-      "reason": "New at 86: very active Python agent/RAG orchestration framework with MCP (265/839 commits, release Dec 10)."
+      "reason": "Score 88 with top multi-agent framework fit (84), active (108/346 commits, release Dec 18); its earlier watch was skipped, so try it instead of re-issuing watch."
     },
     {
-      "full_name": "HKUDS/Vibe-Trading",
-      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "full_name": "vybenetwork/solana-swap-api",
+      "url": "https://github.com/vybenetwork/solana-swap-api",
       "action": "watch",
-      "reason": "Still top at 93 as the most active multi-agent trading+MCP repo; already forked, so watch for updates."
-    },
-    {
-      "full_name": "hummingbot/hummingbot",
-      "url": "https://github.com/hummingbot/hummingbot",
-      "action": "watch",
-      "reason": "Python CEX/DEX trading bot with a Solana topic (score 76), but activity slowed, so watch before acting."
+      "reason": "Best Solana execution fit in the batch (fit 90, score 63): a Jupiter/Raydium/pumpfun/Meteora router for trading bots, but no license, no releases and modest activity (13/47 commits)."
     }
   ]
 }
