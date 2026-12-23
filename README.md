@@ -1,7 +1,7 @@
 # Grok Cloud Agents
 
 Backup of Trevor Pomedli's Grok Bot agent setups (concise prompt files).  
-Live FOMO desk rules snapshot: Sat Nov 28, 2026, ~5:01 AM America/Chicago (`/workspace/fomo-desk/RULES.md`).  
+Live FOMO desk rules snapshot: Wed Dec 23, 2026 (`/workspace/fomo-desk/RULES.md`; Brain sizing and exposure cap approved 2026-12-22).  
 Do not change live desk settings without Trevor's approval. No secrets in this repo.
 
 ## Agents
