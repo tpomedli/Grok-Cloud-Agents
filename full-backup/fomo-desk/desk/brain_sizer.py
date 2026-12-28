@@ -48,6 +48,12 @@ class SizerConfig:
     # Trevor 2026-11-28 4:18 AM CT: liquidity-tiered ticket cap. "below_liq:max_usd" pairs;
     # pool liquidity < below_liq caps the ticket at max_usd. Above all tiers, max_ticket_usd applies. "" = off.
     ticket_tiers: str = ""  # live value comes from settings.ticket_tiers (seeded 20000:30,50000:60)
+    # Trevor approved 2026-12-22: size off the worse of the stop and an assumed worst-case stop:
+    # risk_size = free_cash * risk_per_trade_pct / max(stop_pct, sizing_stop_pct). 0 = use stop_pct only.
+    sizing_stop_pct: Decimal = Decimal("0.65")
+    # Trevor approved 2026-12-22: open-position cost + waiting (sized, unfilled) orders <= this share of
+    # current equity. A new size is trimmed to the remaining room; room < min_ticket -> skip. 0 = off.
+    max_exposure_pct: Decimal = Decimal("0.15")
 
 
 def parse_ticket_tiers(spec) -> list:
@@ -78,16 +84,32 @@ def free_cash(wallet_cash, dip_wait_usd=0, open_position_usd=0, cash_includes_po
     return max(Decimal("0"), cash - reserved - pos)
 
 
+def _num_or_none(x) -> Optional[float]:
+    """float(x), or None when x is not a finite number (e.g. 'n/a'). Never raises."""
+    if x is None or isinstance(x, (dict, list, tuple)):
+        return None
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    if v != v or v in (float("inf"), float("-inf")):
+        return None
+    return v
+
+
 def extract_score(payload: dict) -> tuple[Optional[float], float]:
-    """Analyst publishes score as {score, social_pts, ...}; also accept a bare number."""
+    """Analyst publishes score as {score, social_pts, ...}; also accept a bare number.
+    A non-numeric score (e.g. 'n/a') is treated as no score, so the candidate is skipped
+    ('no score') and acked instead of raising and blocking the bus."""
     sc = payload.get("score")
     if isinstance(sc, dict):
+        pts = _num_or_none(sc.get("social_pts")) or 0.0
         if sc.get("score") is None:
-            return None, float(sc.get("social_pts") or 0)
-        return float(sc["score"]), float(sc.get("social_pts") or 0)
+            return None, pts
+        return _num_or_none(sc["score"]), pts
     if sc is not None:
-        return float(sc), float(payload.get("social_pts") or 0)
-    return None, float(payload.get("social_pts") or 0)
+        return _num_or_none(sc), _num_or_none(payload.get("social_pts")) or 0.0
+    return None, _num_or_none(payload.get("social_pts")) or 0.0
 
 
 def is_passed(payload: dict) -> bool:
@@ -143,6 +165,8 @@ def make_card(size, pct_of_cash, cap_hit, note=None) -> dict:
         cap = "small-pool ticket cap"
     elif cap_hit == "min_pool_liquidity":
         cap = "min pool liquidity"
+    elif cap_hit == "exposure":
+        cap = "exposure cap"
     line = f"${usd_str(size)} • {pct_str(pct_of_cash)} of cash"
     if note:
         line = f"{line} • {note}"
@@ -404,6 +428,8 @@ def size_position(
     open_or_waiting: int = 0,
     lesson_tag: Optional[str] = None,
     cfg: SizerConfig = SizerConfig(),
+    exposure_usd=None,
+    equity_now=None,
 ) -> Decision:
     """Apply Brain sizing rules. Never picks a coin; caller supplies a passed Analyst candidate."""
     cash = D(free_cash_usd or 0)
@@ -476,7 +502,11 @@ def size_position(
         return _decision(mint=mint, score=score, social_pts=social_pts, cash=cash,
                          reason="bad stop_pct", publish=True, skipped=True)
 
-    raw = cash * D(cfg.risk_per_trade_pct) / D(cfg.stop_pct)
+    sizing_stop = D(cfg.stop_pct)
+    assumed = D(getattr(cfg, "sizing_stop_pct", 0) or 0)
+    if assumed > sizing_stop:
+        sizing_stop = assumed
+    raw = cash * D(cfg.risk_per_trade_pct) / sizing_stop
     reasons = []
     if D(score) >= D(cfg.full_size_score):
         sized = raw
@@ -518,6 +548,27 @@ def size_position(
             reasons.append("small-pool ticket cap")
 
     sized = cents(sized)
+    # Exposure cap (Trevor 2026-12-22): open-position cost + waiting orders + this size
+    # must stay <= max_exposure_pct * current equity. Trim to the room; room < $2 -> skip.
+    max_exp = D(getattr(cfg, "max_exposure_pct", 0) or 0)
+    if max_exp > 0 and exposure_usd is not None and equity_now is not None:
+        room = cents(D(equity_now) * max_exp - D(exposure_usd or 0))
+        if room < cents(cfg.min_ticket_usd):
+            return _decision(
+                mint=mint, score=score, social_pts=social_pts, cash=cash,
+                reason=(f"exposure cap: room ${usd_str(max(room, Decimal('0')))} < "
+                        f"${usd_str(cfg.min_ticket_usd)} (open+waiting ${usd_str(exposure_usd or 0)} of "
+                        f"{pct_str(max_exp * 100)} x equity ${usd_str(equity_now)})"),
+                size=Decimal("0"), pct=Decimal("0"),
+                cap_hit="exposure", publish=True, lock=False, skipped=True,
+                raw_size=raw, after_score=after_score, after_shill=after_shill,
+                after_red=after_red, cap_liquidity=liq_cap, cap_ticket=ticket_cap,
+            )
+        if sized > room:
+            sized = room
+            cap_hit = "exposure"
+            reasons.append("exposure cap")
+
     if sized < cents(cfg.min_ticket_usd):
         return _decision(
             mint=mint, score=score, social_pts=social_pts, cash=cash,

@@ -1,0 +1,2 @@
+# Smart accounts for social.py (one X username or numeric author id per line, '#' comments).
+# Empty by default -> smart factor = 0. No secrets belong in this file.

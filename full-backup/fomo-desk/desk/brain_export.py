@@ -53,6 +53,9 @@ BRAIN_SETTING_KEYS = [
     "red_size_mult",
     "red_max_positions",
     "quiet_max_positions",
+    "sizing_stop_pct",
+    "max_exposure_pct",
+    "ticket_tiers",
 ]
 
 # Extra gate keys (lesson_* etc.) if present. Red/quiet keys are in BRAIN_SETTING_KEYS.
@@ -173,13 +176,28 @@ def build_rules(settings: list[dict]) -> list[str]:
     floor = _usd_label(m.get("min_pool_liquidity_usd"), "$10,000")
     max_trades = m.get("max_trades_night") or "8"
     night_loss = _pct_label(m.get("night_loss_stop_pct"), "10%")
+    sizing_stop = m.get("sizing_stop_pct", "0.65")
+    try:
+        use_sizing_stop = float(sizing_stop) > float(m.get("stop_pct") or 0.22)
+    except (TypeError, ValueError):
+        use_sizing_stop = False
+    sizing_stop_label = _pct_label(sizing_stop, "65%")
+    exposure = m.get("max_exposure_pct", "0.15")
+    try:
+        exposure_on = float(exposure) > 0
+    except (TypeError, ValueError):
+        exposure_on = False
+    exposure_label = _pct_label(exposure, "15%")
 
     rules = [
-        f"Risk size is free cash × {risk} ÷ the {stop} stop, so a full stop costs at most {risk} of cash.",
+        (f"Risk size is free cash × {risk} ÷ {sizing_stop_label} (the larger of the {stop} stop and the {sizing_stop_label} assumed worst-case stop)."
+         if use_sizing_stop else
+         f"Risk size is free cash × {risk} ÷ the {stop} stop, so a full stop costs at most {risk} of cash."),
         f"A score of {full} or higher gets the full risk size; below that, {below} of it.",
         "A social shill ring cuts the size in half again.",
         f"Each ticket is capped at {liq_cap} of the pool’s liquidity, so an exit does not move a thin pool.",
         f"Each ticket is also capped at the max ticket ({max_ticket}).",
+        *([f"Open positions plus waiting orders plus a new ticket stay within {exposure_label} of current equity; a new size is trimmed to the room left, or skipped if under {min_ticket}."] if exposure_on else []),
         f"A final size under {min_ticket} is skipped as under $2.",
         f"Pools under the {floor} liquidity floor, or with unknown liquidity, are skipped.",
         f"New buys stop once the night hits {max_trades} trades.",

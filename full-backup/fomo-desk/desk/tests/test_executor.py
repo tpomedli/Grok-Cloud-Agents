@@ -4,6 +4,7 @@ Run: python3 -m unittest tests.test_executor -v
 """
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -279,6 +280,7 @@ class Integration(unittest.TestCase):
 
     def tearDown(self):
         db.DB_PATH = self._old
+        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def price(self, c, px, ts, buys=10, sells=5, liq=50000):
         c.execute("INSERT INTO prices(mint,pool,price_usd,liquidity_usd,ts,raw) VALUES(?,?,?,?,?,?)",
@@ -598,6 +600,7 @@ class DownsideRecheckSettings(unittest.TestCase):
             c.close()
         finally:
             db.DB_PATH = old
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 class HeliusPriceSource(unittest.TestCase):
@@ -619,6 +622,7 @@ class HeliusPriceSource(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
         db.DB_PATH = self._old
+        shutil.rmtree(self.tmp, ignore_errors=True)
 
     def ensure_helius(self):
         self.conn.executescript(

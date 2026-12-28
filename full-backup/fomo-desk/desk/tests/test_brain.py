@@ -4,6 +4,7 @@ Run:  python3 -m unittest tests.test_brain -v
   or: python3 -m unittest discover -s tests -v
 """
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -43,6 +44,11 @@ class SizerTests(unittest.TestCase):
     """Pure sizing rules — no db."""
 
     def _size(self, cash=500, score=72, shill=False, liq=40_000, **kw):
+        # Legacy expectations use the 22% stop; the 2026-12-22 sizing_stop_pct=0.65 is tested separately.
+        cfg = kw.pop("cfg", None) or S.SizerConfig()
+        if cfg.sizing_stop_pct != cfg.stop_pct:
+            cfg = replace(cfg, sizing_stop_pct=cfg.stop_pct)
+        kw["cfg"] = cfg
         return S.size_position(
             mint=kw.pop("mint", "MINT"),
             score=score,
@@ -198,7 +204,8 @@ class SizerTests(unittest.TestCase):
         # $500 wallet, $200 reserved for a dip-wait -> free $300; full risk_size = 300*0.03/0.22
         free = S.free_cash(500, dip_wait_usd=200, open_position_usd=100)
         self.assertEqual(free, Decimal("300"))  # positions not subtracted (wallet cash)
-        d = S.size_position(mint="NEW", score=90, free_cash_usd=free, liquidity_usd=40_000)
+        d = S.size_position(mint="NEW", score=90, free_cash_usd=free, liquidity_usd=40_000,
+                            cfg=replace(S.SizerConfig(), sizing_stop_pct=Decimal("0.22")))
         self.assertEqual(d.sizeUsd, 40.91)
         self.assertEqual(d.pctOfCash, 13.64)
         # If cash were equity including the $100 position, subtract it too:
@@ -377,6 +384,9 @@ class BrainPaperIntegration(unittest.TestCase):
         self.assertEqual(db.get_setting(self.conn, "ticket_tiers", str, None), "20000:30,50000:60")
         # Legacy integration tests check other rules at pre-tier sizes; tier tests are in SizerTests.
         db.set_setting(self.conn, "ticket_tiers", "")
+        # Legacy integration tests check other rules at pre-2026-12-22 sizes; new sizing tests are separate.
+        db.set_setting(self.conn, "sizing_stop_pct", "0.22")
+        db.set_setting(self.conn, "max_exposure_pct", "0")
         brain.set_paper_cash(self.conn, 500, session_key=None, session_start_equity=500)
         # Reset handlers so logging uses the temp file.
         for h in list(brain.log.handlers):
@@ -390,6 +400,7 @@ class BrainPaperIntegration(unittest.TestCase):
             h.close()
             brain.log.removeHandler(h)
         self.conn.close()
+        shutil.rmtree(self.tmp, ignore_errors=True)
         os.environ.pop("FOMO_BRAIN_LOG", None)
         os.environ.pop("FOMO_MODE", None)
 

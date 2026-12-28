@@ -62,6 +62,8 @@ BRAIN_SETTINGS = {
     "cash_includes_positions": ("0", "DEFAULT 0: /balances 'cash' and paper_account.cash are wallet cash (open positions already excluded). Set 1 if cash is equity that still includes open position cost."),
     "brain_poll_s": ("1", "DEFAULT: seconds between bus.brain polls in `run`."),
     "min_pool_liquidity_usd": ("25000", "pre-buy liquidity floor; skip candidates below it; number pending Trevor, proposed default 10000. 0 = disabled. Trevor set 25000 (enabled)."),
+    "sizing_stop_pct": ("0.65", "Trevor approved 2026-12-22: risk_size = free_cash * risk_per_trade_pct / max(stop_pct, sizing_stop_pct). Sizing only; Risk/Executor stops unchanged. 0 = use stop_pct only."),
+    "max_exposure_pct": ("0.15", "Trevor approved 2026-12-22: open-position cost + waiting (sized, unfilled) orders <= this share of current equity. New size trimmed to remaining room; room under min_ticket_usd -> skip 'exposure cap'. 0 = off."),
     "ticket_tiers": ("20000:30,50000:60", "Trevor approved 2026-11-28 4:18 AM CT: liquidity-tiered ticket cap. Comma list of below_liq:max_usd; pool liquidity.usd under below_liq caps sizeUsd at max_usd. Above every tier max_ticket_usd applies. Empty = off."),
     "red_size_mult": ("0.5", "SPECIFIED [0.5]: in RED market, multiply ticket by this after score/shill and before caps. Reason/card: 'red mode half'."),
     "red_max_positions": ("1", "SPECIFIED [1]: in RED market, skip new buys with reason 'red mode' when open positions + dip-entry waits already reach this count."),
@@ -168,6 +170,8 @@ def load_config(conn) -> SizerConfig:
         red_max_positions=int(db.get_setting(conn, "red_max_positions", int, 1)),
         quiet_max_positions=int(db.get_setting(conn, "quiet_max_positions", int, 1)),
         ticket_tiers=db.get_setting(conn, "ticket_tiers", str, "20000:30,50000:60") or "",
+        sizing_stop_pct=dec("sizing_stop_pct", "0.65"),
+        max_exposure_pct=dec("max_exposure_pct", "0.15"),
     )
 
 
@@ -331,6 +335,44 @@ def wallet_cash(conn, mode, balances_raw=None, client=None, paper_cash_override=
     return cents(paper_cash(conn))
 
 
+def exposure_usd(conn) -> Decimal:
+    """Cost of open positions + size of waiting (sized, unfilled) dip-entry orders.
+
+    A filled order has dip_entry_waits.status='filled' and is counted as its open position;
+    a waiting row whose mint is already open is not counted twice. Skipped waits and closed
+    positions drop out on their own."""
+    total = Decimal("0")
+    open_mints = set()
+    if db._has_table(conn, "positions"):
+        for row in conn.execute("SELECT * FROM positions WHERE status='open'"):
+            total += position_cost_usd(row)
+            if row["mint"]:
+                open_mints.add(row["mint"])
+    if db._has_table(conn, "dip_entry_waits"):
+        for r in conn.execute("SELECT mint, size_usd FROM dip_entry_waits WHERE status='waiting'"):
+            if r["mint"] in open_mints:
+                continue
+            total += D(r["size_usd"] or 0)
+    return total
+
+
+def current_equity(conn, mode, balances_raw=None, client=None, paper_cash_override=None) -> Decimal:
+    """Current equity: wallet cash + open positions at their latest mark (entry price if no mark).
+    Waiting dip-entry orders are still cash, so they are not added."""
+    eq = wallet_cash(conn, mode, balances_raw=balances_raw, client=client,
+                     paper_cash_override=paper_cash_override)
+    if db._has_table(conn, "positions"):
+        for row in conn.execute("SELECT * FROM positions WHERE status='open'"):
+            qty, entry = row["qty"], row["entry_price"]
+            mark = latest_mark(conn, row["mint"]) if row["mint"] else None
+            px = mark if mark is not None else (D(entry) if entry is not None else None)
+            if qty is not None and px is not None:
+                eq += D(qty) * D(px)
+            else:
+                eq += position_cost_usd(row)
+    return eq
+
+
 def compute_free_cash(conn, mode, balances_raw=None, client=None, paper_cash_override=None) -> Decimal:
     cash = wallet_cash(conn, mode, balances_raw=balances_raw, client=client,
                        paper_cash_override=paper_cash_override)
@@ -379,8 +421,10 @@ def trades_tonight(conn, start, end) -> int:
             n_pos += 1
             opened.add(r["mint"])
     n_wait = 0
+    # Every still-waiting order counts toward tonight's cap, even if it was reserved before the
+    # night reset (Trevor approved 2026-12-22). Once filled it is a position and counted there.
     for r in conn.execute("SELECT mint, reserved_at FROM dip_entry_waits WHERE status='waiting'"):
-        if r["mint"] not in opened and _in_window(r["reserved_at"], start, end):
+        if r["mint"] not in opened:
             n_wait += 1
     return n_pos + n_wait
 
@@ -818,26 +862,45 @@ def reserve_and_emit(conn, decision, payload, mode, analyst_bus_id=None):
     body["analyst"] = analyst_block(payload, bus_id=analyst_bus_id)
     if decision.skipped or not decision.lock or decision.sizeUsd <= 0:
         return None
-    bus_id = bus.publish(TOPIC_OUT, body, SENDER, conn=conn)
-    if decision.lock:
-        now = db.now_iso()
-        conn.execute(
-            "INSERT INTO brain_emissions(mint,size_usd,score,payload,bus_id,emitted_at) VALUES(?,?,?,?,?,?)",
-            (decision.mint, decision.sizeUsd, decision.score, db.jdump(body), bus_id, now),
-        )
-        conn.execute(
-            "INSERT OR REPLACE INTO dip_entry_waits(mint,size_usd,reserved_at,status,pool,symbol,bus_id,meta) "
-            "VALUES(?,?,?,'waiting',?,?,?,?)",
-            (decision.mint, decision.sizeUsd, now, payload.get("pool"), payload.get("symbol"),
-             bus_id, db.jdump({"source": "brain", "reason": decision.reason})),
-        )
-        # So Scanner prices the waiting dip-entry mint (state='waiting').
-        pool = payload.get("pool") or ""
-        conn.execute(
-            "INSERT OR IGNORE INTO waiting_mints(mint,pool,added_at,state,meta) VALUES(?,?,?,?,?)",
-            (decision.mint, pool, now, "waiting",
-             db.jdump({"role": "dip_entry", "size_usd": decision.sizeUsd, "source": "brain"})),
-        )
+    # One transaction: publish + lock + reservation + waiting_mints commit together or not at all,
+    # so a crash cannot leave a published order without its brain_emissions lock (which would let
+    # the same mint be sized and published twice). Trevor approved 2026-12-22.
+    own_tx = not conn.in_transaction
+    if own_tx:
+        conn.execute("BEGIN IMMEDIATE")
+    try:
+        if decision.lock and conn.execute(
+                "SELECT 1 FROM brain_emissions WHERE mint=?", (decision.mint,)).fetchone():
+            if own_tx:
+                conn.execute("ROLLBACK")
+            log.warning("mint=%s already locked in brain_emissions; not publishing again", decision.mint)
+            return None
+        bus_id = bus.publish(TOPIC_OUT, body, SENDER, conn=conn)
+        if decision.lock:
+            now = db.now_iso()
+            conn.execute(
+                "INSERT INTO brain_emissions(mint,size_usd,score,payload,bus_id,emitted_at) VALUES(?,?,?,?,?,?)",
+                (decision.mint, decision.sizeUsd, decision.score, db.jdump(body), bus_id, now),
+            )
+            conn.execute(
+                "INSERT OR REPLACE INTO dip_entry_waits(mint,size_usd,reserved_at,status,pool,symbol,bus_id,meta) "
+                "VALUES(?,?,?,'waiting',?,?,?,?)",
+                (decision.mint, decision.sizeUsd, now, payload.get("pool"), payload.get("symbol"),
+                 bus_id, db.jdump({"source": "brain", "reason": decision.reason})),
+            )
+            # So Scanner prices the waiting dip-entry mint (state='waiting').
+            pool = payload.get("pool") or ""
+            conn.execute(
+                "INSERT OR IGNORE INTO waiting_mints(mint,pool,added_at,state,meta) VALUES(?,?,?,?,?)",
+                (decision.mint, pool, now, "waiting",
+                 db.jdump({"role": "dip_entry", "size_usd": decision.sizeUsd, "source": "brain"})),
+            )
+        if own_tx:
+            conn.execute("COMMIT")
+    except Exception:
+        if own_tx and conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
     return bus_id
 
 
@@ -900,6 +963,11 @@ def handle_payload(conn, payload, mode, now=None, balances_raw=None, client=None
         return decision
 
     liq = liquidity_for(payload, conn)
+    exposure = exposure_usd(conn)
+    equity_now = current_equity(
+        conn, mode, balances_raw=balances_raw, client=client,
+        paper_cash_override=paper_cash_override,
+    )
     decision = size_position(
         mint=mint,
         score=score,
@@ -907,6 +975,8 @@ def handle_payload(conn, payload, mode, now=None, balances_raw=None, client=None
         shill_ring=shill,
         free_cash_usd=cash,
         liquidity_usd=liq,
+        exposure_usd=exposure,
+        equity_now=equity_now,
         trades_tonight=trades_tonight(conn, start, end),
         night_loss_usd=night_loss(conn, nl_start, end, opened_since=nl_since),
         session_start_equity=session_equity,
@@ -942,6 +1012,8 @@ def process_pending(conn=None, mode=None, now=None, balances_raw=None, client=No
         mode = (mode or get_mode(conn)).upper()
         if mode not in ("PAPER", "LIVE"):
             raise ValueError(f"unknown mode {mode!r}; want PAPER or LIVE")
+        # Roll the night session as soon as the night changes, not on the first Analyst message.
+        ensure_session(conn, mode, now=now, paper_cash_override=paper_cash_override)
         for msg in bus.consume("bus.brain", consumer="brain", limit=limit, conn=conn):
             decision = handle_payload(
                 conn, msg["payload"], mode, now=now, balances_raw=balances_raw,
@@ -992,6 +1064,8 @@ def run_loop(max_ticks=None, poll_s=None):
         try:
             init_brain(conn)
             mode = get_mode(conn)
+            # Roll session_start_equity at the night reset (8 PM CT) on every tick, even with no messages.
+            ensure_session(conn, mode)
             if mode == "LIVE":
                 log.warning("LIVE mode is configured; Brain will read /balances cash but will not click or send orders itself")
             if poll_s is None:
