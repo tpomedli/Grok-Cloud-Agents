@@ -1,5 +1,12 @@
 # Recommended repos
 
+## 2026-12-28
+
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent), try, New this week at 83 with top activity and adoption (100/100) and a solid Grok/multi-agent fit (80), though its open-issue load is extreme; star-worthy, so Trevor can star it himself.
+- [0xfnzero/sol-trade-sdk](https://github.com/0xfnzero/sol-trade-sdk), try, New Rust low-latency Solana DEX SDK covering PumpFun/Raydium/Jito with strong execution fit (86) and maintenance 99, despite modest adoption.
+- [wshobson/maverick-mcp](https://github.com/wshobson/maverick-mcp), try, New stock/options MCP server with screens and backtests, zero open issues and a fresh release, useful for the Robinhood side (fit 78).
+- [chainstacklabs/pumpfun-bonkfun-bot](https://github.com/chainstacklabs/pumpfun-bonkfun-bot), watch, Highest fit this week (92) as a Python pump.fun/LaunchLab sniper matching the FOMO desk, but small, lightly active and with no releases yet.
+
 ## 2026-12-21
 
 - [OpenByteInc/QuantDinger](https://github.com/OpenByteInc/QuantDinger), try, New at 86 (fit 84): self-hosted Python agentic trading OS with multi-agent, MCP, backtesting, stocks and risk controls; active with a release today and few open issues. Star-worthy, so Trevor stars it himself if he wants.
