@@ -1,110 +1,110 @@
 {
-  "updated": "2026-12-21T15:27:58.252Z",
+  "updated": "2026-12-28T15:24:03.196Z",
   "items": [
     {
       "full_name": "freqtrade/freqtrade",
       "url": "https://github.com/freqtrade/freqtrade",
-      "stars": 58165,
-      "pushed_at": "2026-12-21T06:21:50Z",
+      "stars": 58480,
+      "pushed_at": "2026-12-28T13:14:51Z",
       "why": "Seed: crypto trading bot with backtesting/paper trading."
     },
     {
       "full_name": "hummingbot/hummingbot",
       "url": "https://github.com/hummingbot/hummingbot",
-      "stars": 21819,
+      "stars": 21917,
       "pushed_at": "2026-11-18T13:29:45Z",
       "why": "Seed: market-making/arbitrage bots for CEX+DEX incl. Solana; last commit Nov 18."
     },
     {
       "full_name": "sendaifun/solana-agent-kit",
       "url": "https://github.com/sendaifun/solana-agent-kit",
-      "stars": 1788,
+      "stars": 1799,
       "pushed_at": "2026-05-14T18:46:54Z",
       "why": "Seed: AI agents acting/trading on Solana; still stale since May 2026."
     },
     {
       "full_name": "openbq-org/OpenBB",
       "url": "https://github.com/openbq-org/OpenBB",
-      "stars": 76713,
+      "stars": 77101,
       "pushed_at": "2026-11-29T20:30:53Z",
       "why": "Seed: free market data platform for analysts, quants and AI agents (listed as openbq-org/OpenBB)."
     },
     {
       "full_name": "langchain-ai/langgraph",
       "url": "https://github.com/langchain-ai/langgraph",
-      "stars": 46601,
-      "pushed_at": "2026-12-19T17:30:13Z",
+      "stars": 46910,
+      "pushed_at": "2026-12-26T06:52:15Z",
       "why": "Seed: graph-based multi-agent pipelines."
     },
     {
       "full_name": "crewAIInc/crewAI",
       "url": "https://github.com/crewAIInc/crewAI",
-      "stars": 62099,
-      "pushed_at": "2026-12-21T09:23:08Z",
+      "stars": 62338,
+      "pushed_at": "2026-12-27T21:56:12Z",
       "why": "Seed: role-based agent teams."
     },
     {
       "full_name": "HKUDS/Vibe-Trading",
       "url": "https://github.com/HKUDS/Vibe-Trading",
-      "stars": 41421,
-      "pushed_at": "2026-12-21T12:13:42Z",
+      "stars": 44513,
+      "pushed_at": "2026-12-27T17:29:50Z",
       "why": "Multi-agent personal trading agent, closest trading-agent pattern; stars up to 41k."
     },
     {
       "full_name": "openai/openai-agents-python",
       "url": "https://github.com/openai/openai-agents-python",
-      "stars": 31454,
-      "pushed_at": "2026-12-21T14:48:03Z",
+      "stars": 31626,
+      "pushed_at": "2026-12-28T06:51:53Z",
       "why": "Lightweight multi-agent workflow framework."
-    },
-    {
-      "full_name": "deepset-ai/haystack",
-      "url": "https://github.com/deepset-ai/haystack",
-      "stars": 27296,
-      "pushed_at": "2026-12-21T15:22:07Z",
-      "why": "Agent/RAG orchestration framework with MCP."
-    },
-    {
-      "full_name": "paperclipai/paperclip",
-      "url": "https://github.com/paperclipai/paperclip",
-      "stars": 123481,
-      "pushed_at": "2026-12-21T15:28:42Z",
-      "why": "Trending open-source app for managing teams of agents."
-    },
-    {
-      "full_name": "microsoft/FreeHand",
-      "url": "https://github.com/microsoft/FreeHand",
-      "stars": 13999,
-      "pushed_at": "2026-12-21T12:04:33Z",
-      "why": "New (Nov 2026) Microsoft agent-harness research repo; stars up from 11.8k last week."
-    },
-    {
-      "full_name": "Drakkar-Software/OctoBot",
-      "url": "https://github.com/Drakkar-Software/OctoBot",
-      "stars": 7065,
-      "pushed_at": "2026-11-19T15:42:00Z",
-      "why": "Crypto trading bot with AI/grid/DCA strategies and Solana topic."
-    },
-    {
-      "full_name": "vybenetwork/solana-swap-api",
-      "url": "https://github.com/vybenetwork/solana-swap-api",
-      "stars": 3552,
-      "pushed_at": "2026-12-16T21:18:43Z",
-      "why": "Solana swap API and router for trading bots, committed Dec 16."
-    },
-    {
-      "full_name": "ccxt/ccxt",
-      "url": "https://github.com/ccxt/ccxt",
-      "stars": 45297,
-      "pushed_at": "2026-12-21T14:08:18Z",
-      "why": "Unified crypto exchange trading/market-data API, 100+ exchanges."
     },
     {
       "full_name": "OpenByteInc/QuantDinger",
       "url": "https://github.com/OpenByteInc/QuantDinger",
-      "stars": 14592,
-      "pushed_at": "2026-12-21T14:35:51Z",
+      "stars": 14723,
+      "pushed_at": "2026-12-28T14:22:57Z",
       "why": "New find: self-hosted agentic trading OS with AI research, factor discovery and backtesting."
+    },
+    {
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "stars": 276873,
+      "pushed_at": "2026-12-28T15:22:46Z",
+      "why": "Trending self-improving agent framework, pushed today, very high star count."
+    },
+    {
+      "full_name": "chainstacklabs/pumpfun-bonkfun-bot",
+      "url": "https://github.com/chainstacklabs/pumpfun-bonkfun-bot",
+      "stars": 1131,
+      "pushed_at": "2026-12-24T11:33:23Z",
+      "why": "Solana pump.fun/LaunchLab sniping bot, pushed Dec 24."
+    },
+    {
+      "full_name": "wshobson/maverick-mcp",
+      "url": "https://github.com/wshobson/maverick-mcp",
+      "stars": 746,
+      "pushed_at": "2026-12-25T15:12:56Z",
+      "why": "Stock market MCP server with Yahoo Finance data, active Dec 25."
+    },
+    {
+      "full_name": "Drakkar-Software/OctoBot",
+      "url": "https://github.com/Drakkar-Software/OctoBot",
+      "stars": 7084,
+      "pushed_at": "2026-12-22T15:27:43Z",
+      "why": "Crypto trading bot with AI/grid/DCA strategies and Solana topic."
+    },
+    {
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "stars": 224879,
+      "pushed_at": "2026-12-28T06:49:14Z",
+      "why": "Web data layer for agents, very active this week."
+    },
+    {
+      "full_name": "0xfnzero/sol-trade-sdk",
+      "url": "https://github.com/0xfnzero/sol-trade-sdk",
+      "stars": 375,
+      "pushed_at": "2026-12-24T05:30:53Z",
+      "why": "Rust low-latency Solana DEX trading SDK, pushed Dec 24."
     }
   ]
 }
