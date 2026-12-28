@@ -1,23 +1,29 @@
 {
-  "updated": "2026-12-21T15:36:46.389Z",
+  "updated": "2026-12-28T15:40:00Z",
   "picks": [
     {
-      "full_name": "OpenByteInc/QuantDinger",
-      "url": "https://github.com/OpenByteInc/QuantDinger",
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
       "action": "try",
-      "reason": "New at 86 (fit 84): self-hosted Python agentic trading OS with multi-agent, MCP, backtesting, stocks and risk controls; active with a release today and few open issues. Star-worthy, so Trevor stars it himself if he wants."
+      "reason": "New this week at 83 with top activity and adoption (100/100) and a solid Grok/multi-agent fit (80), though its open-issue load is extreme; star-worthy, so Trevor can star it himself."
     },
     {
-      "full_name": "langchain-ai/langgraph",
-      "url": "https://github.com/langchain-ai/langgraph",
+      "full_name": "0xfnzero/sol-trade-sdk",
+      "url": "https://github.com/0xfnzero/sol-trade-sdk",
       "action": "try",
-      "reason": "Score 88 with top multi-agent framework fit (84), active (108/346 commits, release Dec 18); its earlier watch was skipped, so try it instead of re-issuing watch."
+      "reason": "New Rust low-latency Solana DEX SDK covering PumpFun/Raydium/Jito with strong execution fit (86) and maintenance 99, despite modest adoption."
     },
     {
-      "full_name": "vybenetwork/solana-swap-api",
-      "url": "https://github.com/vybenetwork/solana-swap-api",
+      "full_name": "wshobson/maverick-mcp",
+      "url": "https://github.com/wshobson/maverick-mcp",
+      "action": "try",
+      "reason": "New stock/options MCP server with screens and backtests, zero open issues and a fresh release, useful for the Robinhood side (fit 78)."
+    },
+    {
+      "full_name": "chainstacklabs/pumpfun-bonkfun-bot",
+      "url": "https://github.com/chainstacklabs/pumpfun-bonkfun-bot",
       "action": "watch",
-      "reason": "Best Solana execution fit in the batch (fit 90, score 63): a Jupiter/Raydium/pumpfun/Meteora router for trading bots, but no license, no releases and modest activity (13/47 commits)."
+      "reason": "Highest fit this week (92) as a Python pump.fun/LaunchLab sniper matching the FOMO desk, but small, lightly active and with no releases yet."
     }
   ]
 }
